@@ -71,7 +71,7 @@ class Signal:
         :return: Coordinate along reference line as s
                  and lateral position, positive to the left within the inertial x/y plane as t.
         """
-        coords = self.road.center[0] - self.od_object.position
+        coords = self.road.center[0, :2] - self.od_object.position
         hdg = compute_polyline_initial_orientation(self.road.center)
 
         s = coords[0] * np.cos(hdg) + coords[1] * np.sin(hdg)

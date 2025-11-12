@@ -112,6 +112,7 @@ class Road:
                     [
                         self.center[-1][0] - np.cos(self.hdg[-1]) * 0.01,
                         self.center[-1][1] - np.sin(self.hdg[-1]) * 0.01,
+                        self.center[-1][2],
                     ]
                 ),
                 0,
@@ -220,8 +221,9 @@ class Road:
             # lane_2_lane linkage
             for lane_id, predecessors in lane_2_lane[config.PRED_TAG].items():
                 for pred_id in predecessors:
-                    pred = etree.SubElement(self.lane_link[lane_id], config.PREDECESSOR_TAG)
-                    pred.set(config.ID_TAG, str(pred_id))
+                    if self.lane_link.get(lane_id) is not None:
+                        pred = etree.SubElement(self.lane_link[lane_id], config.PREDECESSOR_TAG)
+                        pred.set(config.ID_TAG, str(pred_id))
 
     def set_child_of_road(self, name: str) -> etree:
         """
@@ -239,7 +241,7 @@ class Road:
 
         :return: Length of lanelet
         """
-        curv = compute_curvature_from_polyline(self.center)
+        curv = compute_curvature_from_polyline(self.center[:, :2])
         arc_length = compute_pathlength_from_polyline(self.center)
         curv_dif = np.ediff1d(curv)
         # loop through all the points in the polyline check if
