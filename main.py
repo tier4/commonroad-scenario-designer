@@ -5,7 +5,8 @@ from crdesigner.common.file_writer import CRDesignerFileWriter, OverwriteExistin
 from commonroad.planning.planning_problem import PlanningProblemSet
 from commonroad.scenario.scenario import Tag
 
-input_path = "map/lanelet2_map.osm"
+# input_path = "map/lanelet2_map.osm"
+input_path = "map/mapping_example.osm"
 commonroad_scenario_path = "map/commonroad_map.xml"
 
 # convert lanelet/lanelet2 map to CommonRoad
