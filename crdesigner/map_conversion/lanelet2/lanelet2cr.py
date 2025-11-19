@@ -1234,7 +1234,8 @@ class Lanelet2CRConverter:
         :param way: Way to be converted.
         :return: The vertices of the new lanelet border.
         """
-        if any([self.osm.find_node_by_id(node_id).ele != "0.0" for node_id in way.nodes]):
+        has_elevation = any([self.osm.find_node_by_id(node_id).ele != "0.0" for node_id in way.nodes])
+        if has_elevation:
             vertices = np.empty((len(way.nodes), 3))
         else:
             vertices = np.empty((len(way.nodes), 2))
@@ -1243,7 +1244,10 @@ class Lanelet2CRConverter:
             x, y = self.transformer.transform(float(nd.lat), float(nd.lon))
             x -= self.origin_utm[0]
             y -= self.origin_utm[1]
-            vertices[i] = [x, y, float(nd.ele)] if nd.ele != "0.0" else [x, y]
+            if has_elevation:
+                vertices[i] = [x, y, float(nd.ele) if nd.ele != "0.0" else 0.0]
+            else:
+                vertices[i] = [x, y]
 
         return vertices
 

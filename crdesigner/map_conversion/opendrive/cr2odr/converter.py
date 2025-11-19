@@ -352,7 +352,7 @@ class Converter:
 
             if non_empty:
                 if len(data["stop_lines"]) > 0:
-                    if self.traffic_elements.get(link_map[lanelet.lanelet_id]):
+                    if link_map.get(lanelet.lanelet_id) is not None and self.traffic_elements.get(link_map[lanelet.lanelet_id]):
                         data["stop_lines"] = self.traffic_elements[link_map[lanelet.lanelet_id]][
                             "stop_lines"
                         ]

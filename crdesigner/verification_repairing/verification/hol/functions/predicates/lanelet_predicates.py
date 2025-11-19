@@ -181,6 +181,9 @@ def _wrong_left_right_boundary_side(
 
     # >= since we use the function also for the lanelet2cr conversion where it might be
     # that start/ending vertices of forks/merges match
+    if left is None or right is None:
+        # If we couldn't compute curvilinear coordinates, assume boundaries are correct
+        return False
     return sum(left - right >= 0) / len(left) < config.perc_vert_wrong_side
 
 

@@ -137,7 +137,14 @@ class Lanelet2Parser:
                     )
 
             for speed_limit in reg_element_rel.xpath("./tag[@v='speed_limit' and @k='subtype']/.."):
-                speed = speed_limit.xpath("./tag[@k='sign_type']/@v")[0]  # [:-3]
+                sign_type_values = speed_limit.xpath("./tag[@k='sign_type']/@v")
+                if not sign_type_values:
+                    print(
+                        f"Speed limit relation {speed_limit.attrib.get('id')} has no sign_type tag. "
+                        f"Please check your data! Skipping."
+                    )
+                    continue
+                speed = sign_type_values[0]  # [:-3]
                 speed_limit_id = speed_limit.attrib["id"]
                 traffic_sign_id = TrafficSignIDGermany.MAX_SPEED
                 osm.add_speed_limit_sign(speed_limit_id, speed, traffic_sign_id)
